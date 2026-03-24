@@ -1,0 +1,135 @@
+ /*RESET CSS*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    /*controla a altura da linha de um texto*/
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/*seletor de classe*/
+.container {
+    width: 850px;
+    background-color: whitesmoke;
+    /*efeito de sombra suave*/
+    /* 0px - deslocamento horizontal*/
+    /* 5px - deslocamento vertical*/
+    /* 10px - raio de desfoque - quanto maior mais difusa e suave  */
+    box-shadow: 0px 0px 10px rgb(93, 93, 97);
+    border-radius: 10px;
+}
+
+/*seletor id*/
+#main-header {
+    /*linear-gradiente recebe 3 cores + inclinação da cor */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    /*alinhamento do texto e da imagem*/
+    display: flex;
+    /*Define o espaçamento entre os intens do display flex*/
+    gap: 30px;
+    align-items: center;
+}
+
+#main-header h1 {
+    font-size: 20px;
+}
+
+img {
+    border-radius: 10px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+address {
+    font-style: italic;
+}
+
+h2 {
+    font-size: 1.8em;
+    color: #444;
+    margin-bottom: 30px; /* corrigido */
+    text-align: center;
+}
+
+/*seletores descendentes*/
+ol > li {
+    /*list-style - remove o li*/
+    list-style: none;
+    /*criar novamente o li*/
+    counter-increment: section-counter; /* corrigido */
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    position: relative;
+    padding: 25px;
+    border-left: 5px solid #667eea;
+}
+
+/*seletor evento*/
+ol > li::before { /* corrigido */
+    /* formata o li antes do container pai*/
+    content: counter(section-counter); /* corrigido */
+    position: absolute;
+    left: -15px;
+    top: -15px;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px; /* corrigido */
+    display: flex; /* corrigido */
+    align-items: center; /* corrigido */
+    justify-content: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+section {
+    background-color: whitesmoke;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.titulo-formação {
+    font: 1.4em;
+    font-weight: bold;
+    color: #444;
+    margin-bottom: 15px;
+    /*
+    A propriedade transition no CSS serve para criar animações suaves quando um valor de estilo muda all aplica a transição a todas as propriedades
+    mudarem EX: cor, tamanho, etc.
+    0.3s Duração da animação - quanto menor -> mais rápido/quanto maior -> mais suave
+    ease tipos de velocidade da animação Começa devagar -> acelera -> termina devagar
+    */
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.titulo-formação:hover{
+    color: #667eea;
+    /*scale = função de escala (zoom)
+    1.05 = fator de aumento / 1= tamanho original/ 1.05 = 5 maior%/ 0.9 = menor (90%)
+    */
+    transform: scale(1.05);
+    text-shadow: 1px 1px 6px rgba(100, 126, 234, 0.4);
+}
+
+a{
+    color: #667eea;
+    text-decoration: none;
+    border-bottom-style: 1px dotted #667eea;
+}
+
+a:hover{
+    color: #764ba2;
+    border-bottom-style: solid;
+}
